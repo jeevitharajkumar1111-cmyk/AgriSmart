@@ -1,12 +1,12 @@
-# 🌱 AgriSmart
+# AgriSmart
 
 ## AI-Based Smart Market Price Prediction and Crop Selling Recommendation System for Farmers
 
-### 📌 Project Overview
+### Project Overview
 
 AgriSmart is a web-based application developed to help farmers understand estimated crop prices and make better selling decisions using Machine Learning.
 
-### 🎯 Objectives
+### Objectives
 
 - Predict estimated crop market prices.
 - Provide crop selling recommendations.
@@ -28,7 +28,7 @@ AgriSmart is a web-based application developed to help farmers understand estima
 - CSS
 - Matplotlib
 
-### ✨ Modules
+### Modules
 
 1. Farmer Registration and Login
 2. Farmer Profile
@@ -40,7 +40,7 @@ AgriSmart is a web-based application developed to help farmers understand estima
 8. Price Alerts
 9. Crop Records Management
 
-### 📁 Project Structure
+### Project Structure
 
 ```text
 AgriSmart/
@@ -72,7 +72,7 @@ AgriSmart/
     └── edit.html
 ```
 
-### ⚙️ Working Process
+### Working Process
 
 1. **Farmer Registration:** Farmers create an account with their details.
 2. **Login:** Registered farmers log in to the application.
@@ -85,13 +85,13 @@ AgriSmart/
 9. **Visualization:** Crop information is presented through charts.
 10. **Price Alerts:** Farmers can view useful price and weather reminders.
 
-### 🤖 Machine Learning
+### Machine Learning
 
 The project uses a Random Forest Regressor to predict estimated crop prices based on crop-related input data.
 
 The model is trained using crop price data and saved as a `.pkl` file for use in the Flask application.
 
-### 🗄️ Database
+###  Database
 
 SQLite is used to store farmer details and crop information.
 
@@ -99,15 +99,15 @@ The database contains:
 - Farmers table
 - Crop Data table
 
-### 🌐 Live Demo
+###  Live Demo
 
 https://jeevitha2805.pythonanywhere.com
 
-### 💻 GitHub Repository
+### GitHub Repository
 
 https://github.com/jeevitharajkumar1111-cmyk/AgriSmart
 
-### ▶️ How to Run Locally
+###  How to Run Locally
 
 **Step 1: Clone the repository**
 
@@ -137,17 +137,17 @@ python app.py
 
 http://127.0.0.1:5002
 
-### 🚀 Deployment
+### Deployment
 
 The AgriSmart web application is deployed using PythonAnywhere.
 
 Live website: https://jeevitha2805.pythonanywhere.com
 
-### 📌 Note
+###  Note
 
 The current ML model uses demonstration training data. Weather analysis is rule-based, and price alerts are reminder messages rather than live notifications. Predictions are estimates and not guaranteed market prices.
 
-### 👩‍💻 Developed By
+###  Developed By
 
 **Jeevitha R**
 
