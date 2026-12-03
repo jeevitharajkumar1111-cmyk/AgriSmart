@@ -14,7 +14,7 @@ AgriSmart is a web-based application developed to help farmers understand estima
 - Display weather analysis.
 - Visualize crop data through charts.
 
-### 🛠️ Technologies Used
+###  Technologies Used
 
 - Python
 - Flask
