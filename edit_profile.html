@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Farmer Profile - AgriSmart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 AgriSmart</h2>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<section class="hero">
+
+    <h1>✏️ Edit Farmer Profile</h1>
+
+    <div class="dashboard-card">
+
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Farmer Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ farmer['name'] }}"
+                placeholder="Enter farmer name"
+                required
+            >
+
+            <br><br>
+
+            <label>Email</label>
+            <input
+                type="email"
+                value="{{ farmer['email'] }}"
+                readonly
+            >
+
+            <br><br>
+
+            <label>Location</label>
+            <input
+                type="text"
+                name="location"
+                value="{{ farmer['location'] or '' }}"
+                placeholder="Enter your location"
+                required
+            >
+
+            <br><br>
+
+            <label>Crop Type</label>
+            <input
+                type="text"
+                name="crop"
+                value="{{ farmer['crop'] or '' }}"
+                placeholder="Enter crop type"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Update Profile
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/profile">
+            <button type="button">
+                Cancel
+            </button>
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>
