@@ -52,7 +52,6 @@ AgriSmart/
 ├── crop_encoder.pkl
 ├── season_encoder.pkl
 ├── requirements.txt
-├── agrismart.db
 │
 ├── static/
 │   └── style.css
