@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Profile - AgriSmart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>🌱 AgriSmart</h2>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<section class="hero">
+    <h1>Farmer Profile</h1>
+
+    <div class="dashboard-card">
+        <h2>👨‍🌾 {{ farmer["name"] }}</h2>
+
+        <p><b>Email:</b> {{ farmer["email"] }}</p>
+        <p><b>Location:</b> {{ farmer["location"] }}</p>
+        <p><b>Crop Type:</b> {{ farmer["crop"] }}</p>
+    </div>
+</section>
+
+</body>
+</html>

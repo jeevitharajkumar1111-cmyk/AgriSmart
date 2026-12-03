@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Impact Analysis - AgriSmart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>🌱 AgriSmart</h2>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<section class="hero">
+
+    <h1>🌦️ Weather Impact Analysis</h1>
+
+    <p>Analyze weather conditions for crop planning.</p>
+
+    <form method="POST" action="/weather">
+
+        <label>Farmer Location</label>
+        <input type="text" name="location"
+               placeholder="Enter your location" required>
+
+        <br><br>
+
+        <label>Select Season</label>
+        <select name="season" required>
+            <option value="">Choose Season</option>
+            <option value="Winter">Winter</option>
+            <option value="Summer">Summer</option>
+            <option value="Monsoon">Monsoon</option>
+            <option value="Autumn">Autumn</option>
+        </select>
+
+        <br><br>
+
+        <label>Temperature (°C)</label>
+        <input type="number" name="temperature"
+               step="any" required>
+
+        <br><br>
+
+        <label>Rainfall (mm)</label>
+        <input type="number" name="rainfall"
+               step="any" required>
+
+        <br><br>
+
+        <button type="submit">Analyze Weather Impact</button>
+
+    </form>
+
+    {% if weather %}
+    <div class="dashboard-card">
+        <h2>Weather Analysis Result</h2>
+        <p>{{ weather }}</p>
+    </div>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

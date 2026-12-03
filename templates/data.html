@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgriSmart - Data Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .data-container {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .data-container h1 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        .data-container label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .data-container input,
+        .data-container select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .data-container button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 AgriSmart</h2>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<div class="data-container">
+
+    <h1>🌾 Crop Data Collection</h1>
+
+    <p>Enter your crop and weather details.</p>
+
+    <form method="POST" action="/data">
+
+        <label>Crop Name</label>
+        <select name="crop" required>
+            <option value="">Select Crop</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Onion">Onion</option>
+            <option value="Potato">Potato</option>
+        </select>
+
+        <label>Month</label>
+        <select name="month" required>
+            <option value="">Select Month</option>
+            {% for month in range(1, 13) %}
+                <option value="{{ month }}">{{ month }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Season</label>
+        <select name="season" required>
+            <option value="">Select Season</option>
+            <option value="Winter">Winter</option>
+            <option value="Summer">Summer</option>
+            <option value="Monsoon">Monsoon</option>
+            <option value="Autumn">Autumn</option>
+        </select>
+
+        <label>Temperature (°C)</label>
+        <input type="number" name="temperature" step="any" required>
+
+        <label>Rainfall (mm)</label>
+        <input type="number" name="rainfall" step="any" required>
+
+        <button type="submit">Submit Crop Details</button>
+
+    </form>
+
+    {% if message %}
+        <div class="result">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <p><a href="/dashboard">← Back to Dashboard</a></p>
+
+</div>
+
+</body>
+</html>

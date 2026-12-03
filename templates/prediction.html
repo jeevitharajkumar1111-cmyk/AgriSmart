@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Price Prediction - AgriSmart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>🌱 AgriSmart</h2>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<section class="hero">
+
+    <h1>📊 Crop Price Prediction</h1>
+    <p>Predict crop market prices using Machine Learning.</p>
+
+    <form method="POST" action="/prediction">
+
+        <label>Select Crop</label>
+        <select name="crop" required>
+            <option value="">Choose Crop</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Onion">Onion</option>
+            <option value="Potato">Potato</option>
+        </select>
+
+        <br><br>
+
+        <label>Select Month</label>
+        <select name="month" required>
+            <option value="">Choose Month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+        </select>
+
+        <br><br>
+
+        <label>Select Season</label>
+        <select name="season" required>
+            <option value="">Choose Season</option>
+            <option value="Winter">Winter</option>
+            <option value="Summer">Summer</option>
+            <option value="Monsoon">Monsoon</option>
+            <option value="Autumn">Autumn</option>
+        </select>
+
+        <br><br>
+
+        <label>Temperature (°C)</label>
+        <input type="number" name="temperature" step="any" required>
+
+        <br><br>
+
+        <label>Rainfall (mm)</label>
+        <input type="number" name="rainfall" step="any" required>
+
+        <br><br>
+
+        <button type="submit">Predict Crop Price</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="dashboard-card">
+        <h2>Prediction Result</h2>
+        <p>{{ prediction }}</p>
+        <p>Estimated price per kg</p>
+    </div>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

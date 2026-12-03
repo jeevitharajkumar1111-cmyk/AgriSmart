@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Crop Record - AgriSmart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .edit-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <h2>✏️ Edit Crop Details</h2>
+
+    <form method="POST">
+
+        <label>Crop</label>
+        <select name="crop" required>
+            <option value="Tomato" {% if record['crop'] == 'Tomato' %}selected{% endif %}>Tomato</option>
+            <option value="Onion" {% if record['crop'] == 'Onion' %}selected{% endif %}>Onion</option>
+            <option value="Potato" {% if record['crop'] == 'Potato' %}selected{% endif %}>Potato</option>
+        </select>
+
+        <label>Month</label>
+        <input type="number" name="month" min="1" max="12"
+               value="{{ record['month'] }}" required>
+
+        <label>Season</label>
+        <select name="season" required>
+            <option value="Winter" {% if record['season'] == 'Winter' %}selected{% endif %}>Winter</option>
+            <option value="Summer" {% if record['season'] == 'Summer' %}selected{% endif %}>Summer</option>
+            <option value="Monsoon" {% if record['season'] == 'Monsoon' %}selected{% endif %}>Monsoon</option>
+            <option value="Autumn" {% if record['season'] == 'Autumn' %}selected{% endif %}>Autumn</option>
+        </select>
+
+        <label>Temperature</label>
+        <input type="number" step="any" name="temperature"
+               value="{{ record['temperature'] }}" required>
+
+        <label>Rainfall</label>
+        <input type="number" step="any" name="rainfall"
+               value="{{ record['rainfall'] }}" required>
+
+        <button type="submit">Update Crop Details</button>
+
+    </form>
+
+    <a href="/records">Back to Crop Records</a>
+
+</div>
+
+</body>
+</html>
